@@ -1,0 +1,17 @@
+# Makefile for ML environment setup
+
+# Variables
+PYTHON=python
+PIP=pip
+VENV=venv
+
+# Create virtual environment
+.PHONY: venv
+venv:
+	$(PYTHON) -m venv $(VENV)
+
+# Install main packages
+.PHONY: install
+install: venv
+	$(VENV)/Scripts/$(PIP) install --upgrade pip
+	$(VENV)/Scripts/$(PIP) install numpy pandas matplotlib scikit-learn jupyterlab
